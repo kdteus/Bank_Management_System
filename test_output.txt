@@ -1,0 +1,218 @@
+=== BANK SYSTEM ===
+1. Admin
+2. User
+3. Guest (Testcases)
+0. Exit
+Choose role:
+#If choose Admin role the output will be:
+Enter today's date (DD/MM/YYYY):
+===== ADMIN MENU =====
+1. Create Customer
+2. Create Account
+3. Deposit
+4. Withdraw
+5. Transfer
+6. Apply Interest
+7. Print All
+0. Exit
+Choose:
+#If choose User role:
+Enter today's date (DD/MM/YYYY):
+===== USER MENU =====
+1. Deposit
+2. Withdraw
+3. Transfer
+4. View My Accounts
+0. Exit
+Choose:
+#If choose Guest role, we'll have the example testcase:
+=== Running Guest Testcases ===
+
+--- Initial Balances ---
+Current balances:
+Alice: 5000
+Bob: 10000
+Charlie: 2000
+
+--- Testcase 1: Deposit (Alice +2000) ---
+Before deposit:
+Current balances:
+Alice: 5000
+Bob: 10000
+Charlie: 2000
+
+After deposit:
+Current balances:
+Alice: 7000
+Bob: 10000
+Charlie: 2000
+
+--- Testcase 2: Withdraw (Bob -1500) ---
+Before withdraw:
+Current balances:
+Alice: 7000
+Bob: 10000
+Charlie: 2000
+
+After withdraw:
+Current balances:
+Alice: 7000
+Bob: 8500
+Charlie: 2000
+
+--- Testcase 3: Transfer (Alice -> Bob 1000) ---
+Before transfer:
+Current balances:
+Alice: 7000
+Bob: 8500
+Charlie: 2000
+
+Transfer 1000 from 1001 to 2001 successful!
+After transfer:
+Current balances:
+Alice: 6000
+Bob: 9500
+Charlie: 2000
+
+--- Testcase 4: Transfer Insufficient Balance (Charlie -> Bob 5000) ---
+Before transfer:
+Current balances:
+Alice: 6000
+Bob: 9500
+Charlie: 2000
+
+Insufficient balance!
+After transfer:
+Current balances:
+Alice: 6000
+Bob: 9500
+Charlie: 2000
+
+--- Testcase 5: Apply Interest (Bob 5%) ---
+Before interest:
+Current balances:
+Alice: 6000
+Bob: 9500
+Charlie: 2000
+
+After interest:
+Current balances:
+Alice: 6000
+Bob: 9975
+Charlie: 2000
+
+--- Testcase 6: Multiple Transactions ---
+Before transactions:
+Current balances:
+Alice: 6000
+Bob: 9975
+Charlie: 2000
+
+Transfer 200 from 2001 to 3001 successful!
+After transactions:
+Current balances:
+Alice: 5800
+Bob: 9775
+Charlie: 2200
+
+--- Testcase 7: Transfer to Non-Existent Account (Alice -> nullptr 100) ---
+Before transfer:
+Current balances:
+Alice: 5800
+Bob: 9775
+Charlie: 2200
+
+Account not found!
+After transfer:
+Current balances:
+Alice: 5800
+Bob: 9775
+Charlie: 2200
+
+--- Testcase 8: Multiple Interest Applications (Bob) ---
+Before interest applications:
+Current balances:
+Alice: 5800
+Bob: 9775
+Charlie: 2200
+
+After interest on 17/09/2025:
+Current balances:
+Alice: 5800
+Bob: 10263
+Charlie: 2200
+
+After interest on 18/09/2025:
+Current balances:
+Alice: 5800
+Bob: 10776
+Charlie: 2200
+
+--- Testcase 9: Operator Overloading (Alice +=1000, -=500) ---
+Before operator actions:
+Current balances:
+Alice: 5800
+Bob: 10776
+Charlie: 2200
+
+After operator actions:
+Current balances:
+Alice: 6300
+Bob: 10776
+Charlie: 2200
+
+--- Testcase 10: Compare Balances ---
+Alice and Charlie same balance? No
+Bob and Alice same balance? No
+
+--- Final State of All Customers ---
+=== My Bank and Accounts ===
+Customer: Alice | ID: 1
+Owned accounts:
+Account ID: 1001 | Owner: Alice | Balance: 6300
+Transaction history:
+[16/09/2025] Deposit: +2000
+[16/09/2025] Withdraw: -1000
+[16/09/2025] Withdraw: -500
+[16/09/2025] Deposit: +300
+[Today] Deposit: +1000
+[Today] Withdraw: -500
+-------------
+Customer: Bob | ID: 2
+Owned accounts:
+Saving Account ID: 2001 | Owner: Bob | Balance: 10776 | Interest Rate: 5%
+Transaction history:
+[16/09/2025] Withdraw: -1500
+[16/09/2025] Deposit: +1000
+[16/09/2025] Deposit: +475
+[16/09/2025] Withdraw: -200
+[17/09/2025] Deposit: +488
+[18/09/2025] Deposit: +513
+-------------
+Customer: Charlie | ID: 3
+Owned accounts:
+Account ID: 3001 | Owner: Charlie | Balance: 2200
+Transaction history:
+[16/09/2025] Deposit: +200
+-------------
+
+=== Transaction History ===
+Account ID: 1001 | Owner: Alice | Balance: 6300
+Transaction history:
+[16/09/2025] Deposit: +2000
+[16/09/2025] Withdraw: -1000
+[16/09/2025] Withdraw: -500
+[16/09/2025] Deposit: +300
+[Today] Deposit: +1000
+[Today] Withdraw: -500
+Saving Account ID: 2001 | Owner: Bob | Balance: 10776 | Interest Rate: 5%
+Transaction history:
+[16/09/2025] Withdraw: -1500
+[16/09/2025] Deposit: +1000
+[16/09/2025] Deposit: +475
+[16/09/2025] Withdraw: -200
+[17/09/2025] Deposit: +488
+[18/09/2025] Deposit: +513
+Account ID: 3001 | Owner: Charlie | Balance: 2200
+Transaction history:
+[16/09/2025] Deposit: +200
